@@ -2,4 +2,99 @@
 :root {
   font-family: sans-serif;
   font-size: 16px;
+
+  --app-surface-color: light-dark(#ffffff, #000000);
+  --app-sueface-container-color: light-dark(#808080, #404040);
+  --app-on-surface-color: light-dark(#000000, #000000);
+
+  --app-brand-primary-color: #0c157a;
+
+  --app-primary-color: light-dark(
+    var(--app-brand-primary-color),
+    color-mix(in srgb, var(--app-brand-primary-color), #ffffff 50%)
+  );
+
+  color-scheme: light dark;
+
+  color: var(--app-on-surface-color);
+  background-color: var(--app-surface-color);
+
+  &[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  &[data-theme='dark'] {
+    color-scheme: dark;
+  }
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+h3 {
+  text-align: left;
+  color: #da84bd;
+  margin-bottom: 24px;
+}
+
+/* table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+th {
+  background-color: #a7d0fa;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 12px;
+
+  border: 1px solid #84b1da;
+}
+
+/* row hover */
+tbody tr:hover {
+  background-color: #fde3f4;
+}
+
+/* github links */
+.container a {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 2px;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 50px;
+  color: #ffffff;
+  background-color: #da84bd;
+}
+
+td a:hover {
+  background-color: #84b1da;
+}
+
+.github-links a:hover {
+  background-color: #84b1da;
 }
